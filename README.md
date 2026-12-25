@@ -12,7 +12,7 @@ The in-game look and feel matches the Skript: gradient banner, `[ᴍᴏᴅᴇʀ�
 
 ## Install
 
-1. Drop `BanHammer-1.0.0.jar` into the server's `plugins/` folder and restart.
+1. Drop `BanHammer-[version].jar` into the server's `plugins/` folder and restart.
 2. On first start the plugin creates:
    - `plugins/BanHammer/config.yml`
    - `plugins/BanHammer/punishments.yml`
