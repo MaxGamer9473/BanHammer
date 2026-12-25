@@ -6,7 +6,7 @@
 
     <groupId>me.kixa</groupId>
     <artifactId>banhammer</artifactId>
-    <version>2.0.0</version>
+    <version>2.0.1</version>
     <packaging>jar</packaging>
     <name>BanHammer</name>
     <description>Ban Hammer punishment system for Paper 26.3</description>

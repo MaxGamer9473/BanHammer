@@ -48,7 +48,7 @@ public final class Messages {
     }
 
     /** The banner icon: a red gradient info symbol. */
-    private static String icon() {
+    public static String icon() {
         return "<gradient:#ff0000:#ff4848:#ff0000>ℹ</gradient>";
     }
 
@@ -73,7 +73,7 @@ public final class Messages {
         return sh(GRAD + "▊</gradient>");
     }
 
-    private static String end() {
+    public static String end() {
         return "\n<aqua>";
     }
 
@@ -269,8 +269,8 @@ public final class Messages {
 
     /** Command spy line: "[head] &7&oPlayer used '/command'" */
     public String spyCommand(String playerName, String command) {
-        return "<gray>&o" + head(playerName) + " " + blockName(playerName) + sh(" used '")
-                + esc(command) + sh("'");
+        return "<gray><italic>" + head(playerName) + " " + blockName(playerName) + sh(" used '")
+                + esc(command) + sh("'") + "</italic>";
     }
 
     // ------------------------------------------------------------------ report messages

@@ -1,5 +1,5 @@
 name: BanHammer
-version: 2.0.0
+version: 2.0.1
 main: me.kixa.banhammer.BanHammerPlugin
 api-version: '26.3'
 description: Ban Hammer punishment ladders, warns, mutes, alts and Discord logs

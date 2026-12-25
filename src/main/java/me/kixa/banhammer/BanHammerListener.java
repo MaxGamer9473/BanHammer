@@ -115,8 +115,9 @@ public final class BanHammerListener implements Listener {
         // Frozen players cannot run commands
         if (plugin.isFrozen(name)) {
             event.setCancelled(true);
+            Messages m = plugin.messages();
             player.sendMessage(plugin.messages().toComponent(
-                    "<aqua>You are frozen. Do not leave or you may be punished."));
+                    "<aqua>\n" + Messages.icon() + ' ' + m.banner() + "  <white>You are frozen. Do not leave or you may be punished." + Messages.end()));
             return;
         }
 
@@ -140,8 +141,9 @@ public final class BanHammerListener implements Listener {
         Player player = event.getPlayer();
         if (plugin.isFrozen(player.getName())) {
             event.setCancelled(true);
+            Messages m = plugin.messages();
             player.sendMessage(plugin.messages().toComponent(
-                    "<aqua>You are frozen. Do not leave or you may be punished."));
+                    "<aqua>\n" + Messages.icon() + ' ' + m.banner() + "  <white>You are frozen. Do not leave or you may be punished." + Messages.end()));
         }
     }
 
@@ -150,8 +152,9 @@ public final class BanHammerListener implements Listener {
         Player player = event.getPlayer();
         if (plugin.isFrozen(player.getName())) {
             event.setCancelled(true);
+            Messages m = plugin.messages();
             player.sendMessage(plugin.messages().toComponent(
-                    "<aqua>You are frozen. Do not leave or you may be punished."));
+                    "<aqua>\n" + Messages.icon() + ' ' + m.banner() + "  <white>You are frozen. Do not leave or you may be punished." + Messages.end()));
         }
     }
 
@@ -161,10 +164,12 @@ public final class BanHammerListener implements Listener {
         if (plugin.isFrozen(player.getName())) {
             plugin.setFrozen(player.getName(), false);
             String name = player.getName();
+            Messages m = plugin.messages();
             for (Player staff : Bukkit.getOnlinePlayers()) {
                 if (staff.hasPermission("banhammer.freeze")) {
                     staff.sendMessage(plugin.messages().toComponent(
-                            "<aqua>[Freeze] <white>" + name + " left while frozen — may be punished."));
+                            "<aqua>\n" + Messages.icon() + ' ' + m.banner() + "  <white>"
+                                    + name + " left while frozen — may be punished." + Messages.end()));
                 }
             }
         }

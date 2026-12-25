@@ -92,6 +92,8 @@ public final class BanHammerPlugin extends JavaPlugin {
         discord = DiscordService.create(this, config, getLogger());
         startExpirySweep();
 
+        new Updater(this).check();
+
         getLogger().info("Ban Hammer initiated: " + registry.size() + " punishment type(s) loaded; Discord "
                 + (config.discordEnabled ? "enabled (mode " + config.discordMode + ")" : "disabled") + ".");
     }
@@ -165,6 +167,7 @@ public final class BanHammerPlugin extends JavaPlugin {
         discord = DiscordService.create(this, newConfig, getLogger());
 
         startExpirySweep();
+        Commands.clearReportCooldowns();
         getLogger().info("Reloaded config.yml and punishments.yml — " + registry.size() + " punishment type(s) loaded.");
 
         if (newConfig.broadcastReloads) reloadBroadcast();

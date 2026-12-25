@@ -4,6 +4,7 @@ import me.kixa.banhammer.BanHammerPlugin;
 import me.kixa.banhammer.Duration;
 import me.kixa.banhammer.Messages;
 import me.kixa.banhammer.Util;
+import me.kixa.banhammer.Updater;
 import me.kixa.banhammer.PunishmentRegistry;
 import me.kixa.banhammer.PunishService;
 import org.bukkit.command.Command;
@@ -53,6 +54,11 @@ public final class Commands {
 
     /** 30-minute cooldown per reporter for /report, keyed by reporter name. */
     private static final ConcurrentHashMap<String, Long> REPORT_COOLDOWN = new ConcurrentHashMap<>();
+
+    /** Clears all /report cooldowns — called on /banhammer reload so stale timestamps don't persist. */
+    public static void clearReportCooldowns() {
+        REPORT_COOLDOWN.clear();
+    }
 
     private static void bind(BanHammerPlugin plugin, String name, Base handler) {
         PluginCommand command = plugin.getCommand(name);
@@ -515,6 +521,16 @@ public final class Commands {
                 sound(source, "select");
                 return true;
             }
+            if (args[0].equalsIgnoreCase("update")) {
+                if (!source.hasPermission("banhammer.reload")) {
+                    deny(source);
+                    return true;
+                }
+                new Updater(plugin).check();
+                reply(source, plugin.messages().reloaded(plugin.registry().size()));
+                sound(source, "select");
+                return true;
+            }
             reply(source, msg.adminUsage());
             sound(source, "donkey");
             return true;
@@ -523,8 +539,8 @@ public final class Commands {
         @Override
         public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
             if (args.length == 1) {
-                List<String> subs = new ArrayList<>(List.of("reload", "majorreload", "support"));
-                if (!sender.hasPermission("banhammer.reload")) subs.removeIf(s -> s.equals("reload") || s.equals("majorreload"));
+                List<String> subs = new ArrayList<>(List.of("reload", "majorreload", "update", "support"));
+                if (!sender.hasPermission("banhammer.reload")) subs.removeIf(s -> s.equals("reload") || s.equals("majorreload") || s.equals("update"));
                 return filter(subs, args[0]);
             }
             return List.of();
@@ -940,7 +956,9 @@ public final class Commands {
             plugin.setFrozen(targetName, nowFrozen);
 
             String verb = nowFrozen ? "frozen" : "unfrozen";
-            reply(source, "<aqua>\nℹ BAN HAMMER  <white>" + targetName + " has been " + verb + ".");
+            Messages msg = plugin.messages();
+            reply(source, "<aqua>\n" + msg.icon() + ' ' + msg.banner() + "  <white>"
+                    + targetName + " has been " + verb + "." + msg.end());
             sound(source, nowFrozen ? "anvil" : "select");
 
             // Alert staff with banhammer.freeze
@@ -948,7 +966,8 @@ public final class Commands {
             for (Player online : Bukkit.getOnlinePlayers()) {
                 if (online.hasPermission("banhammer.freeze") && !online.equals(source)) {
                     online.sendMessage(plugin.messages().toComponent(
-                            "<aqua>\nℹ BAN HAMMER  <white>" + notifier + " has " + verb + " " + targetName + "."));
+                            "<aqua>\n" + msg.icon() + ' ' + msg.banner() + "  <white>"
+                                    + notifier + " has " + verb + " " + targetName + "." + msg.end()));
                 }
             }
             return true;

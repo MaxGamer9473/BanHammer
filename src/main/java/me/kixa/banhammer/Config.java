@@ -41,6 +41,8 @@ public final class Config {
     public final String discordRoleRequired;
     /** Discord channel ID that /report logs are posted to; blank disables channel logging. */
     public final String reportChannel;
+    /** Whether the plugin auto-checks GitHub releases for updates on startup. */
+    public final boolean autoUpdate;
 
     private Config(Map<String, Object> yml) {
         Map<String, Object> discord = asMap(yml.get("discord"));
@@ -75,6 +77,7 @@ public final class Config {
         this.discordRoleRequired = role;
 
         this.reportChannel = str(yml.get("report-channel"), "");
+        this.autoUpdate = bool(yml.get("auto-update"), true);
     }
 
     private static String firstNonBlank(Object... values) {

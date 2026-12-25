@@ -45,6 +45,10 @@ rolerequired: "moderator"
 # Players still need banhammer.reports to see the in-game broadcast.
 report-channel: ""
 
+# Automatically check GitHub releases on startup and notify console/ops
+# when a newer version is available. Set false to disable.
+auto-update: true
+
 discord:
   # Set to true after filling in either the bot section or the webhook section.
   enabled: false
