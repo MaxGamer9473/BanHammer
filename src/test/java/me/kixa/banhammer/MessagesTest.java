@@ -83,7 +83,7 @@ class MessagesTest {
 
     @Test
     void broadcastHasIconPlayerAndPunisherHeadsWithTwoSpaceBannerGap() {
-        Messages messages = new Messages(Config.defaults());
+        Messages messages = new Messages(Config.defaults(), Lang.load(null, "en"));
         String mini = messages.broadcast("banned", "Notch", "Unfair Advantages", "Watchdog",
                 "MHF_Question", "3 days");
         Component parsed = messages.toComponent(mini);
@@ -103,7 +103,7 @@ class MessagesTest {
 
     @Test
     void clearedAndReloadBroadcastsUseIconAndHeads() {
-        Messages messages = new Messages(Config.defaults());
+        Messages messages = new Messages(Config.defaults(), Lang.load(null, "en"));
 
         String clearedMini = messages.cleared("Notch");
         Component cleared = messages.toComponent(clearedMini);
@@ -121,7 +121,7 @@ class MessagesTest {
 
     @Test
     void screensHaveNoHeadsAndMatchSkriptLayout() {
-        Messages messages = new Messages(Config.defaults());
+        Messages messages = new Messages(Config.defaults(), Lang.load(null, "en"));
         String permanentMini = messages.screen("banned", "Unfair Advantages", "Watchdog", "Eternity", false);
         Component permanent = messages.toComponent(permanentMini);
         assertNoLiteralTags(permanentMini, permanent);
@@ -147,7 +147,7 @@ class MessagesTest {
 
     @Test
     void listScreensAndFallbacksDoNotLeakLiteralTags() {
-        Messages messages = new Messages(Config.defaults());
+        Messages messages = new Messages(Config.defaults(), Lang.load(null, "en"));
 
         String altsMini = messages.listAlts("Notch", List.of(new Messages.AltStatus("Notch", false, false),
                 new Messages.AltStatus("NotchAlt", true, false)), "None");
@@ -176,7 +176,7 @@ class MessagesTest {
 
     @Test
     void shadowCanBeDisabledWithoutLeakingTags() {
-        Messages noShadow = new Messages(Config.fromMap(Map.of("use-shadow", false)));
+        Messages noShadow = new Messages(Config.fromMap(Map.of("use-shadow", false)), Lang.load(null, "en"));
         String mini = noShadow.broadcast("banned", "Notch", "Unfair Advantages", "Watchdog",
                 "MHF_Question", "3 days");
         Component parsed = noShadow.toComponent(mini);

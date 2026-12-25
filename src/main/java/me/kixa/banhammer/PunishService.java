@@ -807,6 +807,103 @@ public final class PunishService {
         });
     }
 
+    public void discordKick(String playerName, String reason, String mention, String channelId) {
+        resolveAsync(playerName, target -> {
+            if (target == null) {
+                reply(channelId, mention + ", **" + playerName + "** could not be found.");
+                return;
+            }
+            kick(target, boundReason(reason), null);
+            reply(channelId, mention + ", **" + target.name() + "** was kicked for: `" + reason + "`.");
+        });
+    }
+
+    public void discordSmite(String playerName, String reason, String mention, String channelId) {
+        resolveAsync(playerName, target -> {
+            if (target == null) {
+                reply(channelId, mention + ", **" + playerName + "** could not be found.");
+                return;
+            }
+            smite(target, boundReason(reason), null);
+            reply(channelId, mention + ", **" + target.name() + "** was smitten for: `" + reason + "`.");
+        });
+    }
+
+    public void discordTempban(String playerName, String durationRaw, String reason, String mention, String channelId) {
+        resolveAsync(playerName, target -> {
+            if (target == null) {
+                reply(channelId, mention + ", **" + playerName + "** could not be found.");
+                return;
+            }
+            Duration duration = Duration.parse(durationRaw);
+            if (duration == null || (duration.seconds() <= 0 && !duration.permanent())) {
+                reply(channelId, mention + ", Invalid duration: `" + durationRaw + "`.");
+                return;
+            }
+            ban(target, duration, reason, null);
+            reply(channelId, mention + ", **" + target.name() + "** was banned for " + duration.display()
+                    + (reason.isBlank() ? "." : " for: `" + reason + "`."));
+        });
+    }
+
+    public void discordTempmute(String playerName, String durationRaw, String reason, String mention, String channelId) {
+        resolveAsync(playerName, target -> {
+            if (target == null) {
+                reply(channelId, mention + ", **" + playerName + "** could not be found.");
+                return;
+            }
+            Duration duration = Duration.parse(durationRaw);
+            if (duration == null || (duration.seconds() <= 0 && !duration.permanent())) {
+                reply(channelId, mention + ", Invalid duration: `" + durationRaw + "`.");
+                return;
+            }
+            mute(target, duration, reason, null);
+            reply(channelId, mention + ", **" + target.name() + "** was muted for " + duration.display()
+                    + (reason.isBlank() ? "." : " for: `" + reason + "`."));
+        });
+    }
+
+    public void discordUnban(String playerName, String mention, String channelId) {
+        resolveAsync(playerName, target -> {
+            if (target == null) {
+                reply(channelId, mention + ", **" + playerName + "** could not be found.");
+                return;
+            }
+            if (!unpunish(target, null)) {
+                reply(channelId, mention + ", " + target.name() + " has no **ongoing** punishments or warns.");
+            } else {
+                reply(channelId, mention + ", **" + target.name() + "**'s punishments have been cleared.");
+            }
+        });
+    }
+
+    public void discordUnmute(String playerName, String mention, String channelId) {
+        resolveAsync(playerName, target -> {
+            if (target == null) {
+                reply(channelId, mention + ", **" + playerName + "** could not be found.");
+                return;
+            }
+            if (!unpunish(target, null)) {
+                reply(channelId, mention + ", " + target.name() + " has no **ongoing** punishments or warns.");
+            } else {
+                reply(channelId, mention + ", **" + target.name() + "**'s punishments have been cleared.");
+            }
+        });
+    }
+
+    public void discordReport(String playerName, String reason, String mention, String channelId) {
+        resolveAsync(playerName, target -> {
+            String targetName = target != null ? target.name() : playerName;
+            String channel = plugin.config().reportChannel;
+            if (channel != null && !channel.isBlank()) {
+                plugin.discord().postTo(channel,
+                        ":bust_in_silhouette: **Report** `" + targetName + "` reported by `" + mention
+                                + "`" + (reason.isBlank() ? "" : " for: `" + reason + "`"));
+            }
+            reply(channelId, mention + ", Report for **" + targetName + "** has been logged to staff.");
+        });
+    }
+
     // ------------------------------------------------------------------ shared senders
 
     private void broadcast(String mini, String sound) {

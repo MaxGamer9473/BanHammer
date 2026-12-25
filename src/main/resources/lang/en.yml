@@ -1,0 +1,60 @@
+# Ban Hammer language file (English)
+# Placeholder syntax: {0}, {1}, ...
+header: "BAN HAMMER"
+fallback-punisher: "Watchdog"
+fallback-punisher-head-name: "MHF_Question"
+discord-link: "discord.gg/discordlink"
+
+# Messages
+command-spy-player-only: "Command spy is player-only."
+command-spy-now: "Command spy is now {0}."
+command-spy-on: "on"
+command-spy-off: "off"
+
+frozen-notice: "You are frozen. Do not leave or you may be punished."
+frozen-staff-alert: "{0} has {1} {2}."
+frozen-quit-alert: "{0} left while frozen — may be punished."
+
+report-no-staff: "No staff online to see this report."
+report-broadcast: "{0} was reported by {1}{2}"
+report-reason: " for '{0}'"
+report-cooldown: "You can report again in {0} second(s)."
+
+permission-denied: "You do not have permission to use this command."
+invalid-reason: "Punishment {0} does not exist — check punishments.yml."
+invalid-duration: "Invalid duration {0}."
+invalid-ip: "Invalid IP address: {0}."
+missing-arg: "Please specify a {0}."
+reloaded: "Reloaded config.yml and punishments.yml — {0} punishment type(s) loaded."
+reload-failed: "Reload failed: {0}."
+no-ongoing: "{0} has no ongoing punishments or warns."
+cleared: "{0}'s punishments have been revoked."
+warnings-removed: "Removed {0} warning(s) from {1}."
+no-warnings: "{0} has no active warnings."
+invalid-warning-selector: "Warning {0} does not exist — use 'all' or a number from 1 to {1}."
+admin-usage: "Usage: /banhammer reload | majorreload | update | support"
+banhammer-reload: "Reload"
+banhammer-majorreload: "Major reload"
+banhammer-update: "Update"
+banhammer-support: "Support"
+
+# Discord
+discord-help-title: "**ALL** `Ban Hammer` commands useable in the Discord:"
+discord-help-line: "> - {0}"
+discord-role-required: "{0}, you need the `{1}` role to use Ban Hammer commands."
+discord-not-found: "{0}, **{1}** could not be found."
+discord-punished: "{0}, **{1}** was punished."
+discord-warned: "{0}, **{1}** was warned for: `{2}`."
+discord-kicked: "{0}, **{1}** was kicked for: `{2}`."
+discord-smitten: "{0}, **{1}** was smitten for: `{2}`."
+discord-unpunished: "{0}, **{1}**'s punishments have been cleared."
+discord-no-ongoing: "{0}, **{1}** has no ongoing punishments or warns."
+discord-invalid-duration: "{0}, Invalid duration: `{1}`."
+discord-banned: "{0}, **{1}** was banned for {2}{3}."
+discord-muted: "{0}, **{1}** was muted for {2}{3}."
+discord-reported: "{0}, Report for **{1}** has been logged to staff."
+
+# GUI
+gui-lore-click-to-apply: "Click to apply '{0}' to the target"
+gui-lore-ladder-key: "Ladder key: {0}"
+gui-player-only: "The punishment GUI is player-only."

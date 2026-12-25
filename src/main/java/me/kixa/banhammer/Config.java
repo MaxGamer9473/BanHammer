@@ -41,6 +41,8 @@ public final class Config {
     public final String discordRoleRequired;
     /** Discord channel ID that /report logs are posted to; blank disables channel logging. */
     public final String reportChannel;
+    /** Locale for language files (lang/<locale>.yml). Default "en". */
+    public final String locale;
     /** Whether the plugin auto-checks GitHub releases for updates on startup. */
     public final boolean autoUpdate;
 
@@ -78,6 +80,7 @@ public final class Config {
 
         this.reportChannel = str(yml.get("report-channel"), "");
         this.autoUpdate = bool(yml.get("auto-update"), true);
+        this.locale = str(yml.get("locale"), "en");
     }
 
     private static String firstNonBlank(Object... values) {

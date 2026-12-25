@@ -45,11 +45,19 @@ final class DiscordBotService implements DiscordService {
             "> - *punish [Player] [Reason] -> Punishes a player ingame\n" +
             "> - *warn [Player] [Reason] -> Issues a warning to a player\n" +
             "> - *warns [Player] -> Shows a player's active warnings\n" +
+            "> - *unwarn [Player] [all|number] -> Removes warnings from a player\n" +
             "> - *punishtypes -> Shows a list of all punishment types to use!\n" +
             "> - *unpunish [Player] -> Revokes punishments from a player\n" +
+            "> - *unban [Player] -> Clears a player's ban\n" +
+            "> - *unmute [Player] -> Clears a player's mute\n" +
+            "> - *kick [Player] [Reason] -> Kicks a player\n" +
+            "> - *smite [Player] [Reason] -> Smites a player with lightning\n" +
+            "> - *tempban [Player] <duration> [Reason] -> Temporarily bans a player\n" +
+            "> - *tempmute [Player] <duration> [Reason] -> Temporarily mutes a player\n" +
             "> - *alts [Player] -> Shows the alts of a player\n" +
             "> - *history [Player] -> Shows a player's punishment history\n" +
-            "> - *staffhistory [Staff] -> Shows the punishments a staff member has issued";
+            "> - *staffhistory [Staff] -> Shows the punishments a staff member has issued\n" +
+            "> - *report [Player] [Reason] -> Reports a player to staff";
 
     private record Pending(String message, boolean threaded, String verb) {}
 
@@ -348,6 +356,101 @@ final class DiscordBotService implements DiscordService {
                 plugin.service().discordUnpunish(arg, mention, channelId);
                 return;
             }
+            if (matches(lower, "*unban")) {
+                String arg = argsAfter(raw, "*unban");
+                if (arg.isEmpty()) {
+                    reply(channelId, mention + ", Please specify a **player**! `*unban [Player]`");
+                    return;
+                }
+                plugin.service().discordUnban(arg, mention, channelId);
+                return;
+            }
+            if (matches(lower, "*unmute")) {
+                String arg = argsAfter(raw, "*unmute");
+                if (arg.isEmpty()) {
+                    reply(channelId, mention + ", Please specify a **player**! `*unmute [Player]`");
+                    return;
+                }
+                plugin.service().discordUnmute(arg, mention, channelId);
+                return;
+            }
+            if (matches(lower, "*kick")) {
+                String rest = argsAfter(raw, "*kick");
+                int sp = rest.indexOf(' ');
+                if (rest.isEmpty() || sp < 0) {
+                    reply(channelId, mention + ", Please specify a player and reason! `*kick [Player] [Reason]`");
+                    return;
+                }
+                String player = rest.substring(0, sp).trim();
+                String reason = rest.substring(sp + 1).trim();
+                if (reason.isEmpty()) {
+                    reply(channelId, mention + ", Please specify a reason! `*kick [Player] [Reason]`");
+                    return;
+                }
+                plugin.service().discordKick(player, reason, mention, channelId);
+                return;
+            }
+            if (matches(lower, "*smite")) {
+                String rest = argsAfter(raw, "*smite");
+                int sp = rest.indexOf(' ');
+                if (rest.isEmpty()) {
+                    reply(channelId, mention + ", Please specify a player! `*smite [Player] [Reason]`");
+                    return;
+                }
+                String player = rest.trim();
+                String reason = "";
+                int sp2 = player.indexOf(' ');
+                if (sp2 >= 0) {
+                    reason = player.substring(sp2 + 1).trim();
+                    player = player.substring(0, sp2).trim();
+                }
+                plugin.service().discordSmite(player, reason, mention, channelId);
+                return;
+            }
+            if (matches(lower, "*tempban")) {
+                String rest = argsAfter(raw, "*tempban");
+                int sp = rest.indexOf(' ');
+                if (rest.isEmpty() || sp < 0) {
+                    reply(channelId, mention + ", Please specify a player and duration! `*tempban [Player] <duration> [Reason]`");
+                    return;
+                }
+                String player = rest.substring(0, sp).trim();
+                String rest2 = rest.substring(sp + 1).trim();
+                int sp2 = rest2.indexOf(' ');
+                String durationRaw;
+                String reason;
+                if (sp2 < 0) {
+                    durationRaw = rest2;
+                    reason = "";
+                } else {
+                    durationRaw = rest2.substring(0, sp2).trim();
+                    reason = rest2.substring(sp2 + 1).trim();
+                }
+                plugin.service().discordTempban(player, durationRaw, reason, mention, channelId);
+                return;
+            }
+            if (matches(lower, "*tempmute")) {
+                String rest = argsAfter(raw, "*tempmute");
+                int sp = rest.indexOf(' ');
+                if (rest.isEmpty() || sp < 0) {
+                    reply(channelId, mention + ", Please specify a player and duration! `*tempmute [Player] <duration> [Reason]`");
+                    return;
+                }
+                String player = rest.substring(0, sp).trim();
+                String rest2 = rest.substring(sp + 1).trim();
+                int sp2 = rest2.indexOf(' ');
+                String durationRaw;
+                String reason;
+                if (sp2 < 0) {
+                    durationRaw = rest2;
+                    reason = "";
+                } else {
+                    durationRaw = rest2.substring(0, sp2).trim();
+                    reason = rest2.substring(sp2 + 1).trim();
+                }
+                plugin.service().discordTempmute(player, durationRaw, reason, mention, channelId);
+                return;
+            }
             if (matches(lower, "*alts")) {
                 String arg = argsAfter(raw, "*alts");
                 if (arg.isEmpty()) {
@@ -373,6 +476,23 @@ final class DiscordBotService implements DiscordService {
                     return;
                 }
                 reply(channelId, mention + plugin.service().staffHistoryMarkdown(arg));
+                return;
+            }
+            if (matches(lower, "*report")) {
+                String rest = argsAfter(raw, "*report");
+                int sp = rest.indexOf(' ');
+                if (rest.isEmpty()) {
+                    reply(channelId, mention + ", Please specify a player! `*report [Player] [Reason]`");
+                    return;
+                }
+                String player = rest.trim();
+                String reason = "";
+                int sp2 = player.indexOf(' ');
+                if (sp2 >= 0) {
+                    reason = player.substring(sp2 + 1).trim();
+                    player = player.substring(0, sp2).trim();
+                }
+                plugin.service().discordReport(player, reason, mention, channelId);
             }
         }
     }

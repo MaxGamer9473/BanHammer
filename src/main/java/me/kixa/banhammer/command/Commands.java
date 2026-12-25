@@ -49,6 +49,7 @@ public final class Commands {
         bind(plugin, "freeze", new FreezeCommand(plugin));
         bind(plugin, "commandspy", new CommandSpyCommand(plugin));
         bind(plugin, "cmdspy", new CommandSpyCommand(plugin));
+        bind(plugin, "punishments", new PunishmentsCommand(plugin));
         bind(plugin, "banhammer", new BanHammerCommand(plugin));
     }
 
@@ -988,21 +989,51 @@ public final class Commands {
 
         @Override
         public boolean onCommand(CommandSender source, Command command, String label, String[] args) {
+            Messages msg = plugin.messages();
             if (!(source instanceof Player p)) {
-                reply(source, plugin.messages().toComponent(
-                        "<aqua>Command spy is player-only."));
+                reply(source, msg.toComponent("<aqua>\n" + msg.icon() + ' ' + msg.banner() + "  <white>"
+                        + msg.sh("Command spy is player-only.") + msg.end()));
                 return true;
             }
             if (!source.hasPermission("banhammer.commandspy")) { deny(source); return true; }
             boolean nowSpy = !plugin.isCommandSpy(p.getName());
             plugin.setCommandSpy(p.getName(), nowSpy);
-            reply(source, "<aqua>Command spy is now " + (nowSpy ? "on" : "off") + ".");
+            reply(source, "<aqua>\n" + msg.icon() + ' ' + msg.banner() + "  <white>"
+                    + msg.sh("Command spy is now ") + msg.blockName(nowSpy ? "on" : "off")
+                    + msg.sh(".") + msg.end());
             sound(source, nowSpy ? "amethyst" : "donkey");
             return true;
         }
 
         @Override
         public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+            return List.of();
+        }
+    }
+
+    // ------------------------------------------------------------------ /punishments (GUI)
+
+    static final class PunishmentsCommand extends Base {
+        PunishmentsCommand(BanHammerPlugin plugin) { super(plugin); }
+
+        @Override
+        public boolean onCommand(CommandSender source, Command command, String label, String[] args) {
+            if (!source.hasPermission("banhammer.use")) { deny(source); return true; }
+            if (!(source instanceof Player p)) {
+                reply(source, plugin.messages().toComponent(
+                        "<aqua>\n" + plugin.messages().icon() + ' ' + plugin.messages().banner()
+                                + "  <white>" + plugin.messages().lang().get("gui-player-only") + plugin.messages().end()));
+                return true;
+            }
+            String target = args.length >= 1 ? args[0] : p.getName();
+            plugin.punishmentGui().open(p, target);
+            return true;
+        }
+
+        @Override
+        public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+            if (!sender.hasPermission("banhammer.use")) return List.of();
+            if (args.length == 1) return filter(onlineNames(), args[0]);
             return List.of();
         }
     }

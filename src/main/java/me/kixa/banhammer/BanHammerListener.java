@@ -112,8 +112,13 @@ public final class BanHammerListener implements Listener {
             }
         }
 
-        // Frozen players cannot run commands
-        if (plugin.isFrozen(name)) {
+        int space = trimmed.indexOf(' ');
+        String command = (space < 0 ? trimmed : trimmed.substring(0, space)).toLowerCase(Locale.ROOT);
+        // accept "minecraft:msg"-style prefixed commands too
+        String stripped = command.replaceFirst("^[a-z0-9_.-]+:", "");
+
+        // Frozen players cannot run commands — except /freeze so staff can unfreeze themselves or others.
+        if (plugin.isFrozen(name) && !command.equalsIgnoreCase("freeze")) {
             event.setCancelled(true);
             Messages m = plugin.messages();
             player.sendMessage(plugin.messages().toComponent(
@@ -121,10 +126,6 @@ public final class BanHammerListener implements Listener {
             return;
         }
 
-        int space = trimmed.indexOf(' ');
-        String command = (space < 0 ? trimmed : trimmed.substring(0, space)).toLowerCase(Locale.ROOT);
-        // accept "minecraft:msg"-style prefixed commands too
-        String stripped = command.replaceFirst("^[a-z0-9_.-]+:", "");
         if (!BLOCKED_WHEN_MUTED.contains(stripped)) return;
 
         String uuid = player.getUniqueId().toString().toLowerCase(Locale.ROOT);

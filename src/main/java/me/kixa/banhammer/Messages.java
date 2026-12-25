@@ -29,17 +29,23 @@ public final class Messages {
             .build();
 
     private final Config cfg;
+    private final Lang lang;
     private final MiniMessage mm = MiniMessage.builder()
             .editTags(tags -> tags.resolver(HEAD_TAGS))
             .build();
 
-    public Messages(Config cfg) {
+    public Messages(Config cfg, Lang lang) {
         this.cfg = cfg;
+        this.lang = lang;
+    }
+
+    public Lang lang() {
+        return lang;
     }
 
     // ------------------------------------------------------------------ helpers
 
-    private String sh(String text) {
+    public String sh(String text) {
         return cfg.useShadow ? "<shadow:#000000:1>" + text + "</shadow>" : text;
     }
 
@@ -60,11 +66,11 @@ public final class Messages {
 
     /** Banner: icon, space, gradient + shadow + bold header (callers add the two-space gap). */
     public String banner() {
-        return sh(GRAD + "<bold>" + esc(cfg.header) + "</bold></gradient>");
+        return sh(GRAD + "<bold>" + esc(lang.get("header")) + "</bold></gradient>");
     }
 
     /** Red gradient text with the black shadow, followed by a white reset for the next segment. */
-    private String blockName(String name) {
+    public String blockName(String name) {
         return sh(GRAD + esc(name) + "</gradient>") + "<white>";
     }
 

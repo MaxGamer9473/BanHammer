@@ -34,11 +34,13 @@ public final class BanHammerPlugin extends JavaPlugin {
     });
 
     private volatile Config config = Config.defaults();
-    private volatile Messages messages = new Messages(config);
+    private volatile Lang lang = Lang.load(null, "en");
+    private volatile Messages messages = new Messages(config, lang);
     private volatile PunishmentRegistry registry = PunishmentRegistry.empty();
     private volatile DiscordService discord = DiscordService.DISABLED;
     private Store store;
     private PunishService service;
+    private PunishmentGui punishmentGui;
     private BukkitTask expiryTask;
     /** Lowercase names of players currently frozen (no commands, movement, or item use). */
     private final Set<String> frozenPlayers = ConcurrentHashMap.newKeySet();
@@ -64,7 +66,8 @@ public final class BanHammerPlugin extends JavaPlugin {
             getLogger().severe("config.yml could not be loaded (" + oneLine(e)
                     + ") — using defaults. Fix the file and run /banhammer reload.");
         }
-        messages = new Messages(config);
+        lang = Lang.load(dir, config.locale);
+        messages = new Messages(config, lang);
 
         // punishments.yml (bundled default is copied by PunishmentRegistry.load when missing)
         try {
@@ -87,7 +90,9 @@ public final class BanHammerPlugin extends JavaPlugin {
         service = new PunishService(this);
 
         Commands.registerAll(this);
+        punishmentGui = new PunishmentGui(this);
         getServer().getPluginManager().registerEvents(new BanHammerListener(this), this);
+        getServer().getPluginManager().registerEvents(punishmentGui, this);
 
         discord = DiscordService.create(this, config, getLogger());
         startExpirySweep();
@@ -151,7 +156,8 @@ public final class BanHammerPlugin extends JavaPlugin {
         for (String warning : loaded.warnings()) getLogger().warning("punishments.yml: " + warning);
 
         config = newConfig;
-        messages = new Messages(newConfig);
+        lang = Lang.load(dir, newConfig.locale);
+        messages = new Messages(newConfig, lang);
         registry = loaded.registry();
         store.setHistoryLimit(newConfig.historyLimit);
 
@@ -230,6 +236,10 @@ public final class BanHammerPlugin extends JavaPlugin {
 
     public DiscordService discord() {
         return discord;
+    }
+
+    public PunishmentGui punishmentGui() {
+        return punishmentGui;
     }
 
     public ExecutorService ioExecutor() {

@@ -1,5 +1,5 @@
 name: BanHammer
-version: 2.0.1
+version: 2.0.2
 main: me.kixa.banhammer.BanHammerPlugin
 api-version: '26.3'
 description: Ban Hammer punishment ladders, warns, mutes, alts and Discord logs
@@ -16,6 +16,7 @@ commands:
   unpunish:
     description: Clear a player's punishments and warnings and step every ladder down by one
     usage: /unpunish [player]
+    aliases: [unban, unmute, unfreeze]
   warn:
     description: Issue a standalone warning to a player
     usage: /warn <player> <reason>
@@ -73,6 +74,9 @@ commands:
     description: Toggle seeing every command run on the server
     usage: /commandspy
     aliases: [cmdspy]
+  punishments:
+    description: Open the punishment GUI for a player
+    usage: /punishments [player]
 
 permissions:
   banhammer.admin:

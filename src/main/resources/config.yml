@@ -49,6 +49,9 @@ report-channel: ""
 # when a newer version is available. Set false to disable.
 auto-update: true
 
+# Language locale for lang/<locale>.yml files. Default "en".
+locale: "en"
+
 discord:
   # Set to true after filling in either the bot section or the webhook section.
   enabled: false
