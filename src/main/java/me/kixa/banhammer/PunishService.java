@@ -773,6 +773,26 @@ public final class PunishService {
             }
             if (!unpunish(target, null)) {
                 reply(channelId, mention + ", " + target.name() + " has no **ongoing** punishments or warns.");
+            } else {
+                reply(channelId, mention + ", **" + target.name() + "**'s punishments have been cleared.");
+            }
+        });
+    }
+
+    public void discordUnwarn(String playerName, String selector, String mention, String channelId) {
+        resolveAsync(playerName, target -> {
+            if (target == null) {
+                reply(channelId, mention + ", **" + playerName + "** could not be found.");
+                return;
+            }
+            UnwarnResult result = unwarn(target, selector, null);
+            switch (result.status()) {
+                case REMOVED -> reply(channelId, mention + ", Removed " + result.removed()
+                        + " warning(s) from **" + target.name() + "**.");
+                case NO_WARNINGS -> reply(channelId, mention + ", **" + target.name()
+                        + "** has no active warnings.");
+                case INVALID_SELECTOR -> reply(channelId, mention + ", Invalid warning selector `" + selector
+                        + "` — use 'all' or 1 to " + result.available() + ".");
             }
         });
     }

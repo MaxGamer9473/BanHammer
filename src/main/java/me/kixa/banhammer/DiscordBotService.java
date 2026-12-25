@@ -356,6 +356,18 @@ final class DiscordBotService implements DiscordService {
                 plugin.service().discordUnpunish(arg, mention, channelId);
                 return;
             }
+            if (matches(lower, "*unwarn")) {
+                String arg = argsAfter(raw, "*unwarn");
+                if (arg.isEmpty()) {
+                    reply(channelId, mention + ", Please specify a **player**! `*unwarn [Player] [all|number]`");
+                    return;
+                }
+                int sp = arg.indexOf(' ');
+                String player = sp < 0 ? arg.trim() : arg.substring(0, sp).trim();
+                String selector = sp < 0 ? "all" : arg.substring(sp + 1).trim();
+                plugin.service().discordUnwarn(player, selector, mention, channelId);
+                return;
+            }
             if (matches(lower, "*unban")) {
                 String arg = argsAfter(raw, "*unban");
                 if (arg.isEmpty()) {
