@@ -1,0 +1,70 @@
+# ============================================================
+#  Ban Hammer — config.yml
+#  plugins/BanHammer/config.yml
+#  Apply changes with /banhammer reload
+# ============================================================
+
+# Banner text on broadcasts, punishment screens and Discord posts.
+header: "BAN HAMMER"
+
+# Credited when the console or the Discord bot punishes someone.
+fallback-punisher: "Watchdog"
+
+# Kept for parity with the original Skript; Paper renders heads by player name.
+fallback-punisher-head-name: "MHF_Question"
+
+# Shown at the bottom of punishment screens and mute notices.
+discord-link: "discord.gg/discordlink"
+
+# Broadcast punishments to every online player.
+broadcast-punishments: true
+
+# Broadcast "All punishments have been reloaded" on /banhammer reload.
+broadcast-reloads: true
+
+# Play the original Ban Hammer sounds (anvil, loom select, amethyst, donkey).
+play-sounds: true
+
+# Adds the original Skript's <shadow:#000000:1> tag. Paper 26.3 renders it; set
+# false if you want plain text with no drop shadow.
+use-shadow: true
+
+# Delete expired bans, mutes and warnings every N seconds. 0 disables the
+# sweep — expiry is still checked lazily whenever a punishment is read.
+expiry-check-seconds: 30
+
+# Maximum history lines kept per player / IP. Oldest lines drop first.
+history-limit: 200
+
+# Discord role (name or ID) required to use *commands. Blank = anyone.
+# Set to a role name (case-insensitive) or ID — e.g. "moderator" or "123456789012345678".
+# Applies to the bot mode only (webhook mode has no commands). Reload with /banhammer reload.
+rolerequired: "moderator"
+
+# Discord channel ID that /report logs are posted to. Blank = no channel logging.
+# Players still need banhammer.reports to see the in-game broadcast.
+report-channel: ""
+
+discord:
+  # Set to true after filling in either the bot section or the webhook section.
+  enabled: false
+
+  # "bot"     -> JDA bot: posts logs, opens proof threads, answers *commands
+  #              in the punish channel.
+  # "webhook" -> log-only posts through a channel webhook (no *commands,
+  #              no proof threads).
+  mode: "bot"
+
+  # ---- mode: bot ----
+  bot-token: "YourDiscordBotToken!"
+  punish-channel: "IDofthepunishmentchannel!"
+  # Add ✅ / ❌ reactions and open a "Proof of Punishment" thread on each
+  # punishment post.
+  proof-threads: true
+  # "Playing ..." status of the bot.
+  bot-activity: "BAN HAMMER"
+
+  # ---- mode: webhook ----
+  webhook-url: "https://discord.com/api/webhooks/YOUR_WEBHOOK_ID/YOUR_WEBHOOK_TOKEN"
+  webhook-username: "Ban Hammer"
+  webhook-avatar-url: ""

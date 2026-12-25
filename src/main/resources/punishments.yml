@@ -1,0 +1,61 @@
+# ============================================================
+#  Ban Hammer — punishments.yml
+#  plugins/BanHammer/punishments.yml
+#  Apply changes with /banhammer reload
+# ============================================================
+#
+# Each key under `punishments:` is one punishment ladder.
+#   name    -> what staff type after /punish <player> and what broadcasts show
+#   actions -> the ladder, in order. Punishment #1 uses the first action,
+#              #2 the second, ... and the LAST action repeats forever.
+#
+# Action fields:
+#   type: ban | warn | mute | kick
+#   duration:
+#     ban / mute -> required: 30s, 10m, 3d, 2w, 1mo, 1y, "1d12h" or "permanent"
+#                   (1 month = 30 days, 1 year = 365 days; > 100 years shows as Eternity)
+#     warn       -> optional: how long the warning stays on record. Omit, 0 or
+#                   "permanent" means it never expires. Warns notify the player
+#                   and are listed by /warns.
+#     kick       -> optional / ignored.
+#
+# /unpunish steps every ladder counter down by one and clears ban, mute and warnings.
+
+punishments:
+  unfair-advantages:
+    name: "Unfair Advantages"
+    actions:
+      - type: ban
+        duration: "3d"
+      - type: ban
+        duration: "7d"
+      - type: ban
+        duration: "14d"
+      - type: ban
+        duration: "30d"
+      - type: ban
+        duration: "permanent"
+
+  toxicity:
+    name: "Toxicity"
+    actions:
+      - type: warn
+        duration: "permanent"
+      - type: warn
+        duration: "permanent"
+      - type: warn
+        duration: "permanent"
+      - type: mute
+        duration: "1d"
+      - type: mute
+        duration: "3d"
+      - type: mute
+        duration: "1w"
+      - type: mute
+        duration: "2w"
+      - type: mute
+        duration: "1mo"
+      - type: kick
+        duration: "0s"
+      - type: ban
+        duration: "30d"

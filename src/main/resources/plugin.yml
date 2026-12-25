@@ -1,0 +1,124 @@
+name: BanHammer
+version: 2.0.0
+main: me.kixa.banhammer.BanHammerPlugin
+api-version: '26.3'
+description: Ban Hammer punishment ladders, warns, mutes, alts and Discord logs
+author: kixa
+website: https://kixa.host
+
+# Permissions are checked inside each command executor (banhammer.use, .alts,
+# .history, .warns, .reload) so denials use BanHammer's own formatted message.
+# Nodes are declared below as children of banhammer.admin for permission plugins.
+commands:
+  punish:
+    description: Apply the next punishment on a ladder to a player
+    usage: /punish <player> <reason>
+  unpunish:
+    description: Clear a player's punishments and warnings and step every ladder down by one
+    usage: /unpunish [player]
+  warn:
+    description: Issue a standalone warning to a player
+    usage: /warn <player> <reason>
+  warns:
+    description: List a player's active warnings
+    usage: /warns [player]
+    aliases: [warnings]
+  unwarn:
+    description: Remove one or all warnings from a player
+    usage: /unwarn <player> <all|number>
+  alts:
+    description: List the accounts known to share a player's IP
+    usage: /alts [player]
+  history:
+    description: Show a player's punishment history
+    usage: /history [player]
+    aliases: [banhistory, baninfo]
+  staffhistory:
+    description: Show the punishments a staff member has issued
+    usage: /staffhistory [staff]
+  tempban:
+    description: Temporarily ban a player
+    usage: /tempban <player> <duration> [reason]
+  ban:
+    description: Permanently ban a player
+    usage: /ban <player> [reason]
+  banip:
+    description: Ban an IP address
+    usage: /banip <ip> [duration] [reason]
+  kick:
+    description: Kick a player
+    usage: /kick <player> [reason]
+  smite:
+    description: Smite a player with lightning
+    usage: /smite <player> [reason]
+  tempmute:
+    description: Temporarily mute a player
+    usage: /tempmute <player> <duration> [reason]
+  mute:
+    description: Permanently mute a player
+    usage: /mute <player> [reason]
+  tempmuteip:
+    description: Mute an IP address
+    usage: /tempmuteip <ip> <duration> [reason]
+  banhammer:
+    description: Ban Hammer admin commands
+    usage: /banhammer reload | majorreload | support
+  report:
+    description: Report a player to staff
+    usage: /report <player> [reason]
+  freeze:
+    description: Freeze or unfreeze a player (no commands, movement, or items)
+    usage: /freeze <player>
+  commandspy:
+    description: Toggle seeing every command run on the server
+    usage: /commandspy
+    aliases: [cmdspy]
+
+permissions:
+  banhammer.admin:
+    description: Grants every BanHammer command
+    default: op
+    children:
+      banhammer.use: true
+      banhammer.alts: true
+      banhammer.history: true
+      banhammer.staffhistory: true
+      banhammer.warns: true
+      banhammer.ban: true
+      banhammer.mute: true
+      banhammer.freeze: true
+      banhammer.commandspy: true
+      banhammer.reload: true
+  banhammer.use:
+    description: Punish, unpunish, warn and unwarn players
+    default: op
+  banhammer.alts:
+    description: View a player's known alts
+    default: op
+  banhammer.history:
+    description: View a player's punishment history
+    default: op
+  banhammer.staffhistory:
+    description: View the punishments a staff member has issued
+    default: op
+  banhammer.ban:
+    description: Ban, tempban, banip players
+    default: op
+  banhammer.mute:
+    description: Mute, tempmute, tempmuteip players
+    default: op
+  banhammer.warns:
+    description: View a player's active warnings
+    default: op
+  banhammer.reload:
+    description: Reload config.yml and punishments.yml
+    default: op
+  banhammer.freeze:
+    description: Freeze or unfreeze players
+    default: op
+  banhammer.commandspy:
+    description: See every command run on the server
+    default: op
+  banhammer.reports:
+    description: See /report broadcasts from players
+    default: op
